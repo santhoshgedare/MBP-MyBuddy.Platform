@@ -22,6 +22,7 @@ public sealed class Tenant
     public string CreatedBy { get; private set; } = null!;
     public DateTimeOffset? UpdatedAtUtc { get; private set; }
     public string? UpdatedBy { get; private set; }
+    public byte[] RowVersion { get; private set; } = [];
 
     public void Rename(string name, string updatedBy)
     {

@@ -1,0 +1,95 @@
+<section class="details-page">
+  <a class="back-link" routerLink="/employees">← Employee directory</a>
+
+  @if (loading()) {
+    <div class="loading-card" aria-label="Loading employee profile"></div>
+  } @else if (error()) {
+    <div class="error-card" role="alert"><p>{{ error() }}</p><button mat-button (click)="load()">Try again</button></div>
+  } @else if (details(); as data) {
+    <header class="profile-heading">
+      <div class="avatar" aria-hidden="true">{{ data.employee.firstName.charAt(0) }}{{ data.employee.lastName.charAt(0) }}</div>
+      <div class="profile-title">
+        <p class="eyebrow">EMPLOYEE PROFILE</p>
+        <h1>{{ data.employee.firstName }} {{ data.employee.lastName }}</h1>
+        <p>{{ data.employee.designation }} · {{ data.employee.department }} <span class="status-pill" [attr.data-status]="data.employee.status">{{ humanStatus(data.employee.status) }}</span></p>
+      </div>
+      <div class="heading-actions">
+        <a mat-stroked-button [routerLink]="['/employees', id, 'edit']">Edit profile</a>
+        <button mat-button color="warn" type="button" (click)="deleteEmployee()">Remove</button>
+      </div>
+    </header>
+
+    <div class="details-grid">
+      <section class="panel profile-panel">
+        <div class="panel-heading"><div><p class="eyebrow">EMPLOYEE INFORMATION</p><h2>Profile</h2></div></div>
+        <dl class="profile-fields">
+          <div><dt>Employee ID</dt><dd>{{ data.employee.employeeNumber }}</dd></div>
+          <div><dt>Work email</dt><dd><a [href]="'mailto:' + data.employee.email">{{ data.employee.email }}</a></dd></div>
+          <div><dt>Phone</dt><dd>{{ data.employee.phoneNumber || 'Not provided' }}</dd></div>
+          <div><dt>Department</dt><dd>{{ data.employee.department }}</dd></div>
+          <div><dt>Designation</dt><dd>{{ data.employee.designation }}</dd></div>
+          <div><dt>Reporting manager</dt><dd>{{ data.employee.managerName || 'No manager' }}</dd></div>
+          <div><dt>Employment type</dt><dd>{{ data.employee.employmentType }}</dd></div>
+          <div><dt>Hire date</dt><dd>{{ data.employee.hireDate | date: 'longDate' }}</dd></div>
+          <div><dt>Joined MyBuddy</dt><dd>{{ data.employee.createdAtUtc | date: 'medium' }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="panel-heading"><div><p class="eyebrow">EMPLOYMENT</p><h2>Update status</h2></div></div>
+        <p class="panel-intro">Changes are recorded in the employee’s status history.</p>
+        <mat-form-field appearance="outline">
+          <mat-label>New status</mat-label>
+          <mat-select [formControl]="status">
+            <mat-option value="Active">Active</mat-option>
+            <mat-option value="OnLeave">On leave</mat-option>
+            <mat-option value="Inactive">Inactive</mat-option>
+            <mat-option value="Terminated">Terminated</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Reason for change</mat-label>
+          <textarea matInput rows="3" [formControl]="reason" maxlength="500"></textarea>
+        </mat-form-field>
+        <button mat-flat-button color="primary" type="button" [disabled]="busy() || status.value === data.employee.status" (click)="saveStatus()">Save status</button>
+      </section>
+
+      <section class="panel documents-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">PRIVATE FILES</p><h2>Documents</h2></div>
+          <label class="upload-button" [class.disabled]="busy()">
+            Add document
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" (change)="upload($event)" [disabled]="busy()" />
+          </label>
+        </div>
+        <p class="panel-intro">PDF, PNG or JPEG · 10 MiB maximum. Files are stored outside the web root.</p>
+        @if (data.documents.length) {
+          <div class="document-list">
+            @for (document of data.documents; track document.id) {
+              <div class="document-row">
+                <span class="document-icon" aria-hidden="true">▤</span>
+                <div class="document-name"><strong>{{ document.fileName }}</strong><small>{{ document.length / 1024 | number: '1.0-0' }} KB · {{ document.uploadedAtUtc | date: 'mediumDate' }}</small></div>
+                <button mat-button type="button" (click)="download(document)">Download</button>
+                <button mat-button color="warn" type="button" (click)="deleteDocument(document)">Delete</button>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty-documents">No documents have been added.</div>
+        }
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Status history</h2></div></div>
+        <div class="history-list">
+          @for (entry of data.statusHistory; track entry.changedAtUtc) {
+            <div class="history-item">
+              <span class="history-dot"></span>
+              <div><strong>{{ entry.previousStatus ? humanStatus(entry.previousStatus) + ' → ' : '' }}{{ humanStatus(entry.newStatus) }}</strong><p>{{ entry.reason }}</p><small>{{ entry.changedAtUtc | date: 'medium' }}</small></div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</section>
