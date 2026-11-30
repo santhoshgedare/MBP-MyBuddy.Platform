@@ -1,6 +1,6 @@
 # MyBuddy Platform
 
-MyBuddy is an employee management and workforce productivity platform. This repository currently contains the **Phase 1 foundation**: a .NET 10 API, SQL Server configuration and an Angular 22 application shell. Authentication, tenant isolation, employee management, migrations and other business features are not implemented yet. Do not deploy this foundation as a production application.
+MyBuddy is an employee management and workforce productivity platform. This repository contains the Phase 1 foundation and the beginning of Phase 2: a .NET 10 API, an initial tenant directory migration and an Angular 22 application shell. Authentication, tenant isolation, employee management and other business features are not implemented yet. Do not deploy this foundation as a production application.
 
 ## Structure
 
@@ -12,8 +12,8 @@ src/
   MyBuddy.Api/             ASP.NET Core host and liveness endpoint
 frontend/mybuddy-web/      Angular application
 tests/
-  MyBuddy.UnitTests/       Unit test project, reserved for business logic
-  MyBuddy.IntegrationTests/ API integration tests
+  MyBuddy.UnitTests/       Domain unit tests
+  MyBuddy.IntegrationTests/ API and database model tests
 docs/Architecture/         Architecture and planned boundaries
 docs/Development/          Phase progress
 ```
@@ -49,7 +49,14 @@ Open `http://localhost:4200`. The shell does not yet call the API. Angular's env
 
 Provide the SQL Server connection string through a secret store or environment variable, not a checked-in file. For example, set `ConnectionStrings__MyBuddy` in the API process environment to a connection string appropriate for your SQL Server and authentication method. .NET user secrets (`dotnet user-secrets`) are another option for local development after initializing them for the API project. Follow your SQL Server deployment's TLS and credential requirements.
 
-The EF Core context is registered but contains no entities or migrations yet. It reads the connection string when the context is resolved and fails clearly if none is configured. No database is created or modified by this phase; schema design, tenant isolation, migrations and seed data belong to Phase 2.
+The EF Core context reads the connection string when resolved and fails clearly if none is configured. The initial migration creates only the `Organization.Tenants` directory and its unique slug index; it does not create users or enforce tenant isolation. With SQL Server available and `ConnectionStrings__MyBuddy` configured, apply it from the repository root:
+
+```sh
+dotnet tool restore
+dotnet ef database update --project src/MyBuddy.Infrastructure --startup-project src/MyBuddy.Api
+```
+
+The application does not automatically apply migrations or seed tenants. Use a suitably privileged deployment identity for migrations and a least-privileged identity for the running application.
 
 ## Build and test
 

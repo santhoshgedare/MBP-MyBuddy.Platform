@@ -8,9 +8,15 @@
 - Angular 22 application with Material, responsive shell, navigation and light/dark toggle.
 - Setup and architecture documentation.
 
+## Phase 2 — In progress
+
+- Added the tenant directory domain model and its first SQL Server migration, including a unique company slug and UTC audit fields.
+- Added domain and migration model tests. There are no tenant management endpoints or tenant-owned business data yet.
+- Authentication, refresh tokens, authorization, tenant isolation and reference data remain unimplemented; the tenant directory must not be used as an authorization boundary.
+
 ## Next
 
-1. Design and implement Phase 2 tenant, identity and authorization foundations, including migrations and reference data.
+1. Implement Phase 2 identity, authentication, authorization and tenant isolation, including migrations and reference data.
 2. Implement Employee Management only after tenant isolation and authentication are in place.
 3. Add attendance, leave and work check-ins in subsequent phases, keeping attendance and work updates independent.
 
