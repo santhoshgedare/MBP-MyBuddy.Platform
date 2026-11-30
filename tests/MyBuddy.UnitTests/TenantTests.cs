@@ -40,4 +40,37 @@ public class TenantTests
         Assert.Equal("editor", tenant.UpdatedBy);
         Assert.Equal(TimeSpan.Zero, tenant.UpdatedAtUtc!.Value.Offset);
     }
+
+    [Fact]
+    public void TenantMembership_TracksRoleAndDeactivationWithAudit()
+    {
+        var membership = new TenantMembership(Guid.NewGuid(), Guid.NewGuid(), TenantRole.Employee, "admin");
+
+        Assert.True(membership.IsActive);
+        Assert.Equal(TenantRole.Employee, membership.Role);
+        Assert.Equal(TimeSpan.Zero, membership.CreatedAtUtc.Offset);
+
+        membership.ChangeRole(TenantRole.Manager, "admin");
+        membership.Deactivate("admin");
+
+        Assert.False(membership.IsActive);
+        Assert.Equal(TenantRole.Manager, membership.Role);
+        Assert.Equal("admin", membership.UpdatedBy);
+        Assert.Equal(TimeSpan.Zero, membership.UpdatedAtUtc!.Value.Offset);
+
+        membership.Activate(TenantRole.Employee, "admin");
+        Assert.True(membership.IsActive);
+        Assert.Equal(TenantRole.Employee, membership.Role);
+    }
+
+    [Fact]
+    public void TenantMembership_RejectsEmptyIdentifiersAndInvalidRoles()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new TenantMembership(Guid.Empty, Guid.NewGuid(), TenantRole.Employee, "admin"));
+        Assert.Throws<ArgumentException>(() =>
+            new TenantMembership(Guid.NewGuid(), Guid.Empty, TenantRole.Employee, "admin"));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new TenantMembership(Guid.NewGuid(), Guid.NewGuid(), (TenantRole)99, "admin"));
+    }
 }

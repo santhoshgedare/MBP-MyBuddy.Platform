@@ -23,6 +23,28 @@ public class HealthTests
     }
 
     [Fact]
+    public async Task EmployeeEndpoints_RequireAuthentication()
+    {
+        await using var application = new WebApplicationFactory<Program>();
+        using var client = application.CreateClient();
+
+        using var response = await client.GetAsync("/api/employees");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task OrganizationEndpoints_RequireAuthentication()
+    {
+        await using var application = new WebApplicationFactory<Program>();
+        using var client = application.CreateClient();
+
+        using var response = await client.GetAsync("/api/organization/current");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
     public void DatabaseContext_UsesConfiguredSqlServerConnection()
     {
         const string connectionString = "Server=localhost;Database=MyBuddy;Integrated Security=true";

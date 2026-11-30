@@ -1,0 +1,67 @@
+<section class="auth-layout">
+  <div class="auth-card">
+    <a class="brand" routerLink="/"><span class="brand-mark">M</span><span>mybuddy<small>WORKSPACE</small></span></a>
+    <p class="eyebrow">{{ isRegister ? 'GET STARTED' : 'WELCOME BACK' }}</p>
+    <h1>{{ isRegister ? 'Create your workspace' : 'Sign in to MyBuddy' }}</h1>
+    <p class="subheading">{{ isRegister ? 'Set up your company and administrator account.' : 'Enter your company URL and account details.' }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      @if (isRegister) {
+        <mat-form-field appearance="outline">
+          <mat-label>Company name</mat-label>
+          <input matInput formControlName="companyName" autocomplete="organization" />
+          @if (form.controls.companyName.hasError('required')) { <mat-error>Company name is required.</mat-error> }
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>Company URL</mat-label>
+        <input matInput formControlName="tenantSlug" autocomplete="organization-title" placeholder="acme" />
+        @if (form.controls.tenantSlug.hasError('pattern')) { <mat-error>Use letters, numbers and single hyphens.</mat-error> }
+      </mat-form-field>
+
+      @if (isRegister) {
+        <div class="two-columns">
+          <mat-form-field appearance="outline">
+            <mat-label>First name</mat-label>
+            <input matInput formControlName="firstName" autocomplete="given-name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Last name</mat-label>
+            <input matInput formControlName="lastName" autocomplete="family-name" />
+          </mat-form-field>
+        </div>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.hasError('email')) { <mat-error>Enter a valid email address.</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" [autocomplete]="isRegister ? 'new-password' : 'current-password'" />
+        @if (isRegister && form.controls.password.hasError('minlength')) { <mat-error>Use at least 12 characters.</mat-error> }
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Please wait…' : (isRegister ? 'Create workspace' : 'Sign in') }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      {{ isRegister ? 'Already have a workspace?' : 'New to MyBuddy?' }}
+      <a [routerLink]="isRegister ? '/login' : '/register'">{{ isRegister ? 'Sign in' : 'Create a workspace' }}</a>
+    </p>
+  </div>
+  <aside class="auth-aside">
+    <p class="eyebrow">PEOPLE · WORK · PROGRESS</p>
+    <h2>Make room for better work.</h2>
+    <p>One calm, connected place for your team’s employee information.</p>
+  </aside>
+</section>

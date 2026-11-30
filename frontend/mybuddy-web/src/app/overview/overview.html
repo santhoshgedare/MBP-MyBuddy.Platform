@@ -1,0 +1,67 @@
+<section class="overview">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">YOUR WORKSPACE</p>
+      <h1>Welcome to MyBuddy</h1>
+      <p class="intro">A clearer, more connected way to support your people and their work.</p>
+    </div>
+    @if (auth.isAuthenticated()) {
+      <a class="primary-link" routerLink="/employees">Open employee directory</a>
+    } @else {
+      <a class="primary-link" routerLink="/login">Sign in to your workspace</a>
+    }
+  </div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="hero-label">PEOPLE · WORK · PROGRESS</p>
+      <h2 id="hero-title">A little more clarity.<br />A lot more possibility.</h2>
+      <p>MyBuddy brings employee profiles and everyday workforce information into one thoughtful workspace.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>✦</span></div>
+  </section>
+
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">THE MYBUDDY WORKSPACE</p>
+      <h2>Start with your people</h2>
+    </div>
+    <p>Employee profiles, teams and employment details in one directory.</p>
+  </div>
+
+  <article class="feature-card">
+    <div class="feature-icon" aria-hidden="true">♙</div>
+    <div>
+      <span class="status">AVAILABLE</span>
+      <h3>Employee management</h3>
+      <p>Create and maintain employee profiles, reporting relationships, employment details and secure documents.</p>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/employees">Browse employees <span aria-hidden="true">↗</span></a>
+      } @else {
+        <a routerLink="/register">Create your company workspace <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <div class="feature-icon" aria-hidden="true">◷</div>
+    <div>
+      <span class="status">AVAILABLE</span>
+      <h3>Daily attendance</h3>
+      <p>Managers can record attendance, shift arrival and departure times, and corrections for their team.</p>
+      @if (auth.isAuthenticated() && (auth.role() === 'Administrator' || auth.role() === 'Manager')) {
+        <a routerLink="/attendance">Open attendance register <span aria-hidden="true">↗</span></a>
+      } @else if (auth.isAuthenticated()) {
+        <span class="secondary">Available to company managers and administrators.</span>
+      } @else {
+        <a routerLink="/login">Sign in to your workspace <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  </article>
+
+  <section class="planned" aria-label="Planned capabilities">
+    <p class="eyebrow">UP NEXT</p>
+    <div class="planned-row"><span>▣</span><div><strong>Leave management</strong><small>Planned for a later phase</small></div></div>
+    <div class="planned-row"><span>✓</span><div><strong>Work check-ins and timesheets</strong><small>Planned for a later phase</small></div></div>
+  </section>
+</section>

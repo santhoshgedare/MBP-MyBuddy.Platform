@@ -1,0 +1,62 @@
+<section class="form-page">
+  <a class="back-link" routerLink="/employees">← Employee directory</a>
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">EMPLOYEE PROFILE</p>
+      <h1>{{ employeeId ? 'Edit employee' : 'Add employee' }}</h1>
+      <p class="intro">Keep employment details clear and up to date.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-card" aria-label="Loading employee profile"></div>
+  } @else {
+    <form class="employee-form" [formGroup]="form" (ngSubmit)="save()">
+      <section class="form-section">
+        <h2>Personal details</h2>
+        <div class="form-grid">
+          <mat-form-field appearance="outline"><mat-label>First name</mat-label><input matInput formControlName="firstName" autocomplete="given-name" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Last name</mat-label><input matInput formControlName="lastName" autocomplete="family-name" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Work email</mat-label><input matInput type="email" formControlName="email" autocomplete="email" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Phone number</mat-label><input matInput type="tel" formControlName="phoneNumber" autocomplete="tel" /></mat-form-field>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Employment details</h2>
+        <div class="form-grid">
+          <mat-form-field appearance="outline"><mat-label>Department</mat-label><input matInput formControlName="department" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Designation</mat-label><input matInput formControlName="designation" /></mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Employment type</mat-label>
+            <mat-select formControlName="employmentType">
+              <mat-option value="FullTime">Full time</mat-option>
+              <mat-option value="PartTime">Part time</mat-option>
+              <mat-option value="Contract">Contract</mat-option>
+              <mat-option value="Intern">Intern</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Hire date</mat-label><input matInput type="date" formControlName="hireDate" /></mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Reporting manager</mat-label>
+            <mat-select formControlName="managerId">
+              <mat-option value="">No manager</mat-option>
+              @for (manager of managers(); track manager.id) {
+                <mat-option [value]="manager.id">{{ manager.firstName }} {{ manager.lastName }} · {{ manager.department }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </section>
+
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+
+      <div class="form-actions">
+        <a mat-button routerLink="/employees">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : (employeeId ? 'Save changes' : 'Create employee') }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

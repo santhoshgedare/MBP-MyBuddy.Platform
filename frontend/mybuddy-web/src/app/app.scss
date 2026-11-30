@@ -52,3 +52,5 @@ nav { display: grid; gap: 5px; }
 footer { border-top: 1px solid var(--border); padding: 20px 5%; font-size: 11px; color: var(--sub); display: flex; justify-content: space-between; gap: 12px; }
 @media (max-width: 800px) { .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 3; margin-left: -240px; box-shadow: 8px 0 24px #12142b12; }.sidebar.open { margin-left: 0; }.hero-art { opacity: .3; right: -25px; }.cards { grid-template-columns: 1fr; }.card p { min-height: 0; } }
 @media (max-width: 540px) { .heading, .section-title { align-items: flex-start; flex-direction: column; gap: 10px; }.hero { padding: 28px 24px; }.content { padding-top: 32px; } footer { flex-direction: column; } }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.breadcrumb { text-decoration: none; }
