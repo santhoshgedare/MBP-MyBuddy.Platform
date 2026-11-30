@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: mat.$violet-palette, typography: (plain-family: 'Segoe UI, sans-serif'), density: 0));
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', sans-serif; }
+button, a { font: inherit; }

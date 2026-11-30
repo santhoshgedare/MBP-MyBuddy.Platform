@@ -1,0 +1,42 @@
+<div class="workspace" [class.dark]="darkTheme()">
+  <aside class="sidebar" id="navigation" [class.open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''" aria-label="Main navigation">
+    <div class="brand"><span class="brand-mark">M</span><span>mybuddy<small>WORKSPACE</small></span><button mat-button class="close-menu" type="button" (click)="menuOpen.set(false)" aria-label="Collapse navigation">×</button></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <a class="nav-item active" href="#" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+      <div class="nav-item muted"><span aria-hidden="true">♙</span> Employees <small>SOON</small></div>
+      <div class="nav-item muted"><span aria-hidden="true">◷</span> Attendance <small>SOON</small></div>
+      <div class="nav-item muted"><span aria-hidden="true">▣</span> Leave <small>SOON</small></div>
+      <div class="nav-item muted"><span aria-hidden="true">✓</span> Work updates <small>SOON</small></div>
+    </nav>
+    <div class="sidebar-footer"><strong>Built for better work.</strong><p>A simpler way to bring your people and their work together.</p></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button mat-button class="menu-button" type="button" (click)="menuOpen.set(!menuOpen())" aria-controls="navigation" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Collapse navigation' : 'Expand navigation'">☰</button>
+        <span class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></span>
+      </div>
+      <button mat-button type="button" (click)="darkTheme.set(!darkTheme())" [attr.aria-label]="darkTheme() ? 'Switch to light theme' : 'Switch to dark theme'">{{ darkTheme() ? '☀ Light' : '◐ Dark' }}</button>
+    </header>
+
+    <main class="content">
+      <div class="heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Welcome to MyBuddy</h1><p class="intro">A better workday starts with a more connected team.</p></div><span class="phase-pill"><span></span> FOUNDATION PHASE</span></div>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div><p class="hero-label">PEOPLE · WORK · PROGRESS</p><h2 id="hero-title">A little more clarity.<br>A lot more possibility.</h2><p>MyBuddy is being built to bring your people, attendance, and everyday work into one thoughtful workspace.</p><span class="hero-note">Your workspace is taking shape <span aria-hidden="true">↗</span></span></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-center">✦</div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div>
+      </section>
+
+      <div class="section-title"><div><p class="eyebrow">WHAT'S AHEAD</p><h2>One place for your team</h2></div><p>Capabilities planned for upcoming phases</p></div>
+      <section class="cards" aria-label="Planned capabilities">
+        <article class="card"><span class="card-icon purple">♙</span><span class="status">PLANNED</span><h3>People, organized</h3><p>Give every employee a home for their profile and employment details.</p><span class="card-footer">Employee management <span>↗</span></span></article>
+        <article class="card"><span class="card-icon blue">◷</span><span class="status">PLANNED</span><h3>Time, made simple</h3><p>Keep attendance and leave information clear and easy to navigate.</p><span class="card-footer">Attendance &amp; leave <span>↗</span></span></article>
+        <article class="card"><span class="card-icon peach">✓</span><span class="status">PLANNED</span><h3>Progress, together</h3><p>Make space for meaningful work updates and a shared view of progress.</p><span class="card-footer">Work check-ins <span>↗</span></span></article>
+      </section>
+      <div class="bottom-note"><span class="note-icon">✦</span><div><strong>Just getting started</strong><p>This is the initial application shell. Employee data and workspace features will arrive in later phases.</p></div></div>
+    </main>
+    <footer>© MyBuddy <span>Designed for people, built for progress.</span></footer>
+  </div>
+</div>
